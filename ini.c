@@ -282,6 +282,7 @@ int ini_parse_file(FILE* file, ini_handler handler, void* user)
 }
 
 /* See documentation in header file. */
+// 函数指针类型定义
 int ini_parse(const char* filename, ini_handler handler, void* user)
 {
     FILE* file;
@@ -290,6 +291,7 @@ int ini_parse(const char* filename, ini_handler handler, void* user)
     file = fopen(filename, "r");
     if (!file)
         return -1;
+        
     error = ini_parse_file(file, handler, user);
     fclose(file);
     return error;
